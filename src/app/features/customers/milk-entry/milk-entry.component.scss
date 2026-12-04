@@ -1,0 +1,66 @@
+.page-wrapper {
+    display: flex;
+    flex-direction: column;
+    // gap: 1.25rem;
+}
+
+.entry-card {
+    padding: 1rem;
+}
+
+.last-entry-table {
+    padding: 1rem;
+}
+
+.form-section {
+    margin-bottom: 1.25rem;
+}
+
+label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+.total-box {
+    text-align: center;
+    padding: 1rem;
+    background: var(--surface-alt);
+    border-radius: 10px;
+    margin: 1.25rem 0;
+}
+
+.total-box .amount {
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.total-box .label {
+    color: var(--text-muted);
+}
+
+
+.summary-box {
+    font-size: 1rem;
+    text-align: right;
+}
+
+.customer-name-input {
+    width: 100%;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* 👈 key line */
+  margin-top: 1rem;
+}
+
+.total-info {
+  font-size: 1rem;
+  color: var(--text-primary);
+}
+
+.total-info strong {
+  font-weight: 600;
+}

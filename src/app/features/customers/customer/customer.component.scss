@@ -1,0 +1,70 @@
+.filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-bar input {
+    width: 220px;
+}
+
+/* pushes right-side items */
+.spacer {
+    flex: 1;
+}
+
+.count {
+    color: var(--text-muted);
+    //   font-size: 0.9rem;
+}
+
+.count strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.p-datatable {
+    border-radius: 12px;
+    padding: 0.75rem;
+    box-shadow: 0 2px 1px -1px rgba(0, 0, 0, 0.2), 0 1px 1px 0 rgba(0, 0, 0, 0.14), 0 1px 3px 0 rgba(0, 0, 0, 0.12);
+
+    /* Header cells for managing row height*/
+    .p-datatable-thead>tr>th {
+        padding: 0.6rem 0.75rem !important;
+        // font-size: 0.95rem;
+    }
+
+    /* Body cells */
+    .p-datatable-tbody>tr>td {
+        padding: 0.6rem 0.75rem !important;
+        // font-size: 0.95rem;
+    }
+
+    .action-cell {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        .p-button {
+            padding: 0 !important;
+            width: auto;
+            height: auto;
+            min-height: auto;
+        }
+
+        .pi {
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        .delete-icon {
+            color: #ef4444;
+        }
+
+        .delete-icon:hover {
+            color: #dc2626;
+        }
+    }
+}

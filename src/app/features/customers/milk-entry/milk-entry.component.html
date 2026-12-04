@@ -1,0 +1,93 @@
+<div class="page-wrapper">
+    <p-card class="entry-card">
+        <form [formGroup]="form">
+
+            <!-- ================= MILK TYPE + SHIFT ================= -->
+            <div class="form-section">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <label class="field-label">Shift</label>
+                        <p-radioButton name="shift" value="Morning" formControlName="shift" label="Morning">
+                        </p-radioButton>
+                        <p-radioButton name="shift" value="Evening" formControlName="shift" label="Evening"
+                            class="ml-3">
+                        </p-radioButton>
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <label class="field-label">Milk Type</label>
+                        <p-radioButton name="milkType" value="Cow" formControlName="milkType" label="Cow">
+                        </p-radioButton>
+                        <p-radioButton name="milkType" value="Buffalo" formControlName="milkType" label="Buffalo"
+                            class="ml-3">
+                        </p-radioButton>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- ================= CUSTOMER ================= -->
+            <div class="form-section">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <label>Customer No</label>
+                        <input pInputText type="number" formControlName="customerNo" (blur)="onCustomerIdBlur()" />
+                    </div>
+
+                    <div class="col-12 md:col-8">
+                        <label>Customer Name</label>
+                        <input class="customer-name-input" pInputText type="text" formControlName="customerName" />
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= MILK + FAT + RATE ================= -->
+            <div class="form-section">
+                <div class="grid">
+                    <div class="col-12 md:col-4">
+                        <label>Milk (Liters)</label>
+                        <p-inputNumber formControlName="liters" mode="decimal" [min]="0" [step]="0.1"
+                            (onInput)="calculate()">
+                        </p-inputNumber>
+                    </div>
+
+                    <div class="col-12 md:col-4">
+                        <label>Fat (%)</label>
+                        <p-inputNumber formControlName="fat" mode="decimal" [min]="0" [max]="20" [step]="0.1"
+                            (onInput)="calculate()">
+                        </p-inputNumber>
+                    </div>
+
+                    <div class="col-12 md:col-4">
+                        <label>Rate / Liter (₹)</label>
+                        <p-inputNumber formControlName="rate" mode="currency" currency="INR">
+                        </p-inputNumber>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TOTAL ================= -->
+            <div class="total-box">
+                <div class="amount">₹ {{ liveTotal }}</div>
+                <div class="label">Total for this entry</div>
+            </div>
+
+            <!-- ================= SAVE ================= -->
+            <div class="action-row">
+                <div class="total-info">
+                    Today’s Customer Count :
+                    <strong> {{ todayEntryCount }}</strong>
+                </div>
+
+                <button pButton type="button" label="Save Entry" icon="pi pi-check" class="p-button-primary"
+                    (click)="submit()">
+                </button>
+            </div>
+
+
+        </form>
+    </p-card>
+
+    <app-last-milk-entries class="last-entry-table" [data]="entries">
+    </app-last-milk-entries>
+</div>

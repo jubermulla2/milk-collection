@@ -1,0 +1,25 @@
+.table-card {
+  margin-top: 1rem;
+}
+
+.table-title {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+/* Optional fine-tuning */
+:host ::ng-deep {
+  .p-datatable {
+    border-radius: 10px;
+  }
+
+  .p-datatable-thead > tr > th {
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  .p-datatable-tbody > tr > td {
+    font-size: 0.9rem;
+  }
+}

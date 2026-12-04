@@ -1,0 +1,36 @@
+<p-card *ngIf="data?.length" class="table-card">
+  <div class="table-title">Last 5 Entries</div>
+
+  <p-table
+    [value]="data"
+    responsiveLayout="scroll"
+    class="p-datatable-sm">
+
+    <!-- Header -->
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Cust No</th>
+        <th>Name</th>
+        <th>Fat</th>
+        <th>Rate</th>
+        <th>Liters</th>
+        <th>Total</th>
+      </tr>
+    </ng-template>
+
+    <!-- Body -->
+    <ng-template pTemplate="body" let-e>
+      <tr>
+        <td>{{ e.customerId }}</td>
+        <td>{{ e.customerName }}</td>
+        <td>{{ e.fat }}</td>
+        <td>₹ {{ e.rate }}</td>
+        <td>{{ e.liters }}</td>
+        <td>
+          <strong>₹ {{ e.total }}</strong>
+        </td>
+      </tr>
+    </ng-template>
+
+  </p-table>
+</p-card>

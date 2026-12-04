@@ -1,0 +1,29 @@
+<form [formGroup]="customerForm" class="dialog-form">
+
+  <div class="field">
+    <label>Name</label>
+    <input pInputText type="text" formControlName="name" />
+  </div>
+
+  <div class="field">
+    <label>Mobile</label>
+    <input pInputText type="text" formControlName="mobile" />
+  </div>
+
+  <div class="field">
+    <label>Email</label>
+    <input pInputText type="email" formControlName="email" />
+  </div>
+
+</form>
+
+<div class="dialog-actions">
+  <button pButton label="Close" class="p-button-text" (click)="close()"></button>
+  <button
+    pButton
+    label="Add"
+    icon="pi pi-check"
+    [disabled]="customerForm.invalid"
+    (click)="add()">
+  </button>
+</div>
