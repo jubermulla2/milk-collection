@@ -1,0 +1,31 @@
+.login-wrapper {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+.login-card {
+  width: 380px;
+  padding: 1.5rem;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 0.25rem;
+  }
+
+  .subtitle {
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+  }
+
+  .field {
+    margin-bottom: 1rem;
+  }
+}
+
+.google-btn {
+  border-color: #ea4335;
+  color: #ea4335;
+}

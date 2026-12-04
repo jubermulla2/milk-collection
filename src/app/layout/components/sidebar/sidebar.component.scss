@@ -1,0 +1,89 @@
+.sidebar-inner {
+  height: 100%;
+  padding: 1rem;
+  background: var(--surface-bg);
+    // border-right: 2px solid rgb(178, 192, 201);
+}
+
+/* ===== Logo ===== */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1.5rem;
+
+  i {
+    font-size: 1.4rem;
+    color: var(--text-muted);
+  }
+}
+
+/* ===== PrimeNG PanelMenu Styling ===== */
+:host ::ng-deep {
+
+  .p-panelmenu {
+    border: none;
+    background: transparent;
+  }
+
+  .p-panelmenu-panel {
+    border: none;
+  }
+
+  .p-panelmenu-header {
+    background: transparent;
+    border-radius: 10px;
+    margin-bottom: 4px;
+    transition: background 0.2s ease;
+  }
+
+  .p-panelmenu-header:hover {
+    background: var(--surface-alt);
+  }
+
+  .p-panelmenu-header-content {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .p-menuitem-link {
+    border-radius: 8px;
+    padding: 0.55rem 0.75rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    transition: background 0.2s ease;
+  }
+
+  .p-menuitem-link:hover {
+    background: var(--surface-alt);
+  }
+
+  .p-menuitem-link-active {
+    background: var(--surface-alt);
+    border-radius: 6px;
+    position: relative;
+  }
+
+  /* subtle blue accent for active item */
+  .p-menuitem-link-active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 6px;
+    bottom: 6px;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .p-menuitem-icon {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+  }
+
+  .p-menuitem-text {
+    color: var(--text-primary);
+  }
+}

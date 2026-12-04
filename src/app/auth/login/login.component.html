@@ -1,0 +1,44 @@
+<p-toast></p-toast>
+
+<div class="login-wrapper">
+  <p-card class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form [formGroup]="form" (ngSubmit)="login()">
+
+      <div class="field">
+        <input pInputText
+               placeholder="Email"
+               formControlName="email" />
+      </div>
+
+      <div class="field">
+        <p-password
+          formControlName="password"
+          placeholder="Password"
+          [feedback]="false">
+        </p-password>
+      </div>
+
+      <button pButton
+              type="submit"
+              label="Login"
+              icon="pi pi-sign-in"
+              class="w-full"
+              [loading]="loading">
+      </button>
+
+    </form>
+
+    <p-divider align="center">OR</p-divider>
+
+    <button pButton
+            label="Continue with Google"
+            icon="pi pi-google"
+            class="p-button-outlined w-full google-btn"
+            (click)="loginWithGoogle()">
+    </button>
+
+  </p-card>
+</div>

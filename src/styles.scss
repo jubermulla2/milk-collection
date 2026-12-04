@@ -1,1 +1,41 @@
-/* You can add global styles to this file, and also import other style files */
+/* ===== App Light Gray / Blue Border Theme ===== */
+:root {
+  /* Surfaces */
+  --surface-bg: #f8fafc;
+  --surface-alt: #e0ecf8;
+  --surface-border: #000000f2;
+
+  /* Text */
+  --text-primary: #1f2937;
+  --text-muted: #6b7280;
+
+  /* Optional accent */
+  --accent: #072960;
+}
+
+/* ===== Global Font: Overlock ===== */
+:root {
+  --font-family: 'Overlock',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+/* Apply to normal HTML */
+html,
+body {
+  font-family: var(--font-family);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Force PrimeNG to use same font everywhere */
+.p-component {
+  font-family: var(--font-family) !important;
+}

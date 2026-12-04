@@ -1,0 +1,50 @@
+/* Dialog container */
+:host {
+  display: block;
+}
+
+/* Form layout */
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem; /* more breathing space */
+  padding-top: 0.5rem;
+}
+
+/* Each field */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+/* Inputs full width */
+.field .p-inputtext {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+/* Actions row */
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Close button (link style) */
+.dialog-actions .p-button-text {
+  color: var(--text-muted);
+}
+
+/* Add button emphasis */
+.dialog-actions .p-button {
+  padding: 0.6rem 1.25rem;
+}

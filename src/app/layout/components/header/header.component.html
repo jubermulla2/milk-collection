@@ -1,0 +1,48 @@
+<header class="header">
+  <div class="title">
+    {{ title }}
+  </div>
+
+  <div class="header-actions">
+    <!-- Profile -->
+    <button
+      pButton
+      type="button"
+      icon="pi pi-user"
+      class="p-button-text p-button-rounded"
+      (click)="openProfile()">
+    </button>
+
+    <!-- Logout -->
+    <button
+      pButton
+      type="button"
+      icon="pi pi-sign-out"
+      label="Logout"
+      class="p-button-text"
+      (click)="logout()">
+    </button>
+  </div>
+</header>
+
+<!-- Profile Dialog -->
+<p-dialog
+  header="My Profile"
+  [(visible)]="showProfile"
+  [modal]="true"
+  [closable]="true"
+  [style]="{ width: '360px' }">
+
+  <div class="profile-dialog">
+    <div class="avatar">
+      <i class="pi pi-user"></i>
+    </div>
+
+    <div class="info">
+      <div class="name">{{ user.name }}</div>
+      <div class="role">{{ user.role }}</div>
+      <div class="email">{{ user.email }}</div>
+    </div>
+  </div>
+
+</p-dialog>

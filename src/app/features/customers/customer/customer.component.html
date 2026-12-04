@@ -1,0 +1,69 @@
+<!-- ================= FILTER BAR ================= -->
+<div class="filter-bar">
+
+    <!-- Search box -->
+    <span class="p-input-icon-left">
+        <i class="pi pi-search"></i>
+        <input pInputText type="text" placeholder="Search Customer ID or Name" [(ngModel)]="searchText"
+            (keyup.enter)="applySearch()" />
+    </span>
+
+    <!-- Search button -->
+    <button pButton type="button" label="Search" icon="pi pi-filter" (click)="applySearch()">
+    </button>
+
+    <!-- Clear -->
+    <button pButton type="button" label="Clear" icon="pi pi-times" class="p-button-secondary" (click)="clear()">
+    </button>
+
+    <!-- Total count -->
+    <span class="count">
+        Total : <strong>{{ totalRecords }}</strong>
+    </span>
+
+    <!-- Spacer pushes items right -->
+    <span class="spacer"></span>
+
+    <!-- New Customer -->
+    <button pButton type="button" icon="pi pi-plus" label="New Customer" class="p-button-primary"
+        (click)="newCustomer()">
+    </button>
+
+</div>
+
+
+<!-- ================= TABLE ================= -->
+<p-table #dt [value]="customers" [lazy]="true" (onLazyLoad)="onLazyLoad($event)" [paginator]="true" [rows]="10"
+    [totalRecords]="totalRecords" [loading]="loading" responsiveLayout="scroll" class="p-datatable-sm">
+
+    <!-- Header -->
+    <ng-template pTemplate="header">
+        <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+            <th style="width:100px;">Actions</th>
+        </tr>
+    </ng-template>
+
+    <!-- Body -->
+    <ng-template pTemplate="body" let-c>
+        <tr>
+            <td>{{ c.customerCode }}</td>
+            <td>{{ c.name }}</td>
+            <td>{{ c.mobile }}</td>
+            <td>{{ c.email }}</td>
+            <td class="action-cell">
+                <button pButton type="button" icon="pi pi-pencil" class="p-button-text p-button-sm action-icon"
+                    pTooltip="Edit" tooltipPosition="top" (click)="onEdit(c)">
+                </button>
+                <button pButton type="button" icon="pi pi-trash"
+                    class="p-button-text p-button-sm action-icon delete-icon" pTooltip="Delete" tooltipPosition="top"
+                    (click)="onDelete(c)">
+                </button>
+            </td>
+        </tr>
+    </ng-template>
+
+</p-table>
